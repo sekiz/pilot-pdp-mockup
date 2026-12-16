@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pilot demo – product page mockup</title>
+<style>
+html{font-size:clamp(11px,0.8vw,16px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#000;background:#fff;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+#hdr{display:block;width:100%;height:auto}
+.wrap{padding:0 4.25vw}
+/* PDP */
+.pdp{display:grid;grid-template-columns:45.5fr 37.8fr;column-gap:8.2vw;padding-top:2rem}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:0.6875rem;align-self:start}
+.cell{position:relative;background:#f5f5f5;aspect-ratio:449/604;overflow:hidden;cursor:zoom-in}
+.cell img{width:100%;height:100%;object-fit:cover;display:block}
+.cell img.contain{object-fit:contain;background:#fff}
+.cell .back{position:absolute;top:1.125rem;left:1.125rem;width:2.25rem;height:2.25rem;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.info{align-self:start;position:sticky;top:1rem}
+.crumb{font-size:0.9375rem;letter-spacing:.2px;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb span+span::before{content:"›";margin:0 0.625rem;color:#555}
+.crumb span:last-child{font-weight:700}
+.brand{font-size:1.938rem;font-weight:800;margin-top:0.75rem;letter-spacing:-.3px}
+.pname{font-size:1.125rem;margin-top:0.625rem}
+.price{font-size:1.688rem;font-weight:700;margin-top:1.625rem}
+.colour{font-size:1.312rem;margin-top:3rem}
+.colour b{font-weight:700}
+.lbl{font-size:1.125rem;margin-top:2.75rem}
+.sel{margin-top:0.75rem;position:relative}
+.sel select{width:100%;appearance:none;-webkit-appearance:none;border:1px solid #e0e0e0;background:#fff;padding:1.5rem 1.875rem;font-size:1.125rem;cursor:pointer;border-radius:0}
+.sel::after{content:"";position:absolute;right:1.875rem;top:50%;width:0.5625rem;height:0.5625rem;border-right:2px solid #000;border-bottom:2px solid #000;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.cta{display:flex;gap:0.875rem;margin-top:2rem}
+.add{flex:1;background:#000;color:#fff;height:3.938rem;font-size:1.125rem;font-weight:700}
+.add:hover{background:#222}
+.wish{width:3.938rem;height:3.938rem;border:1px solid #e0e0e0;display:flex;align-items:center;justify-content:center}
+.box{margin-top:2.688rem;border:1px solid #e0e0e0}
+.box .row{display:flex;align-items:center;gap:1rem;padding:1.25rem 1.375rem;font-size:1rem;font-weight:700}
+.box .row+.row{border-top:1px solid #e8e8e8}
+.box .free{margin-left:auto;background:#000;color:#fff;font-size:0.75rem;padding:0.25rem 0.75rem;border-radius:0.75rem}
+.acc{margin-top:2.5rem}
+.acc details{border-bottom:1px solid #e8e8e8}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0.625rem;font-size:1.312rem;font-weight:700}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";width:0.5rem;height:0.5rem;border-right:2px solid #000;border-bottom:2px solid #000;transform:rotate(45deg);margin-right:0.625rem}
+.acc details[open] summary::after{transform:rotate(-135deg)}
+.acc ul{list-style:none;padding:0 0.625rem 1.375rem;font-size:1rem;line-height:1.9;color:#222}
+.acc .sid{color:#777;font-size:0.875rem}
+/* rails */
+.rail{margin-top:4.5rem}
+.rail h2{font-size:1.5rem;font-weight:800;margin-bottom:1.25rem}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 5*0.75rem)/6);gap:0.75rem;overflow-x:auto;padding-bottom:0.625rem;scrollbar-width:thin}
+.card{cursor:pointer}
+.card .im{position:relative;background:#f5f5f5;aspect-ratio:3/4}
+.card .im img{width:100%;height:100%;object-fit:cover;display:block}
+.card .h{position:absolute;top:0.625rem;right:0.625rem}
+.card .b{font-weight:700;font-size:0.9375rem;margin-top:0.625rem}
+.card .n{font-size:0.875rem;color:#333;margin-top:0.1875rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .p{font-weight:700;font-size:0.9375rem;margin-top:0.375rem}
+footer{margin-top:5rem;background:#f5f5f5;padding:2.5rem 4.25vw;font-size:0.8125rem;color:#777}
+/* modal */
+.modal{position:fixed;inset:0;background:#fff;z-index:50;display:none}
+.modal.on{display:block}
+.mthumbs{position:absolute;left:0.75rem;top:1.25rem;bottom:1.25rem;width:5.125rem;display:flex;flex-direction:column;gap:1.125rem;overflow-y:auto;scrollbar-width:none}
+.mthumbs img{width:5rem;aspect-ratio:79/104;object-fit:cover;background:#f5f5f5;border:1px solid transparent;border-radius:0.1875rem;cursor:pointer;flex:none}
+.mthumbs img.on{border-color:#000}
+.mstage{position:absolute;left:6.875rem;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center}
+.mstage img{height:100%;max-width:calc(100vw - 16.25rem);object-fit:contain;background:#f5f5f5}
+.modal .x{position:absolute;top:2.25rem;right:2.875rem;width:2.5rem;height:2.5rem;z-index:2}
+.modal .arr{position:absolute;top:50%;transform:translateY(-50%);width:4rem;height:4rem;border-radius:50%;background:#fff;box-shadow:0 1px 0.375rem rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;z-index:2}
+.modal .l{left:7.188rem}.modal .r{right:0.625rem}
+/* demo panel (not part of the real page) */
+.panel{position:fixed;right:20px;bottom:20px;width:320px;background:#fff;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.2);z-index:40;overflow:hidden;font-size:13px}
+.panel .ph{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#000;color:#fff;cursor:pointer;font-weight:700}
+.panel .pb{max-height:50vh;overflow:auto}
+.panel.min .pb,.panel.min .tog{display:none}
+.tog{display:flex;margin:10px 12px;border:1px solid #000;border-radius:20px;overflow:hidden}
+.tog button{flex:1;padding:7px 0;font-size:12px;font-weight:700}
+.tog button.on{background:#000;color:#fff}
+.pl{display:flex;gap:10px;align-items:center;padding:7px 12px;cursor:pointer;border-top:1px solid #f0f0f0}
+.pl:hover{background:#f7f7f7}.pl.on{background:#efefef}
+.pl img{width:38px;height:50px;object-fit:cover;border:1px solid #eee}
+.pl small{display:block;color:#888}
+.badge{position:fixed;left:10px;bottom:10px;font-size:11px;color:#999;background:rgba(255,255,255,.9);padding:3px 8px;border-radius:4px;z-index:30}
+.toast{position:fixed;top:24px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:12px 22px;border-radius:6px;display:none;z-index:60;font-size:14px}
+@media (max-width:900px){html{font-size:13px}
+  .pdp{grid-template-columns:1fr;row-gap:28px}
+  .gal{grid-template-columns:1fr 1fr;gap:6px}
+  .info{position:static}
+  .brand{font-size:26px}.colour{margin-top:28px}.lbl{margin-top:26px}
+  .track{grid-auto-columns:44%}
+  .panel{width:260px;right:10px;bottom:10px}
+}
+</style>
+</head>
+<body>
+<img id="hdr" src="header.jpg" alt="">
+
+<div class="wrap">
+  <main class="pdp">
+    <div class="gal" id="gal"></div>
+    <aside class="info">
+      <div class="crumb" id="crumb"></div>
+      <div class="brand" id="brand"></div>
+      <div class="pname" id="pname"></div>
+      <div class="price" id="price"></div>
+      <div class="colour">Color: <span id="colour"></span></div>
+      <div class="lbl">Size</div>
+      <div class="sel"><select id="size"><option>Select size</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></div>
+      <div class="cta">
+        <button class="add" id="add">Add to basket</button>
+        <button class="wish" aria-label="wishlist"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.4"><path d="M12 20.3s-7.8-4.6-7.8-10.6A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.8 2.5c0 6-7.8 10.6-7.8 10.6z"/></svg></button>
+      </div>
+      <div class="box">
+        <div class="row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6"><path d="M2 3h3l2 12h11l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M12 4v5m0 0-2-2m2 2 2-2"/></svg>Free Shipping<span class="free">Free</span></div>
+        <div class="row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>30 Days return policy</div>
+      </div>
+      <div class="acc">
+        <details><summary>Design &amp; Extras</summary><ul id="details"></ul></details>
+        <details><summary>Material &amp; Care</summary><ul id="material"></ul></details>
+        <details><summary>Size &amp; Fit</summary><ul id="fit"></ul></details>
+        <details><summary>Item number</summary><ul><li class="sid" id="sid"></li></ul></details>
+      </div>
+    </aside>
+  </main>
+
+  <section class="rail"><h2>You might also like</h2><div class="track" id="r1"></div></section>
+  <section class="rail"><h2>Similar products</h2><div class="track" id="r2"></div></section>
+</div>
+<footer>Pilot demo – product imagery mockup. Not a live store; prices are estimates and no orders can be placed.</footer>
+
+<div class="modal" id="modal">
+  <div class="mthumbs" id="mthumbs"></div>
+  <div class="mstage"><img id="modalimg" alt=""></div>
+  <button class="arr l" id="mpv" aria-label="previous"><svg style="width:1.6rem;height:1.6rem" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <button class="arr r" id="mnx" aria-label="next"><svg style="width:1.6rem;height:1.6rem" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2"><path d="M9 4l8 8-8 8"/></svg></button>
+  <button class="x" id="mx" aria-label="close"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.3"><path d="M4 4l16 16M20 4 4 20"/></svg></button>
+</div>
+
+<div class="panel min" id="panel">
+  <div class="ph" id="ph"><span>Pilot products (20)</span><span id="phi">+</span></div>
+  <div class="tog"><button id="tEd" class="on">Edited images</button><button id="tOr">Seller originals</button></div>
+  <div class="pb" id="plist"></div>
+</div>
+<div class="badge">Pilot demo</div>
+<div class="toast" id="toast">Demo only – no orders</div>
+
+<script src="data.js"></script>
+<script>
+const P=window.PRODUCTS,$=id=>document.getElementById(id);
+const CHARTS={'02':[7],'05':[8],'06':[7],'19':[6]};
+const CAT={tops:'Shirts & tops',bottoms:'Trousers',knit:'Sweaters & knitwear',outer:'Jackets',sets:'Co-ord sets',dresses:'Dresses',lounge:'Loungewear'};
+let cur=0,idx=0,mode='ed';
+const usd=v=>'$ '+v.toFixed(2);
+const heart=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5"><path d="M12 20.3s-7.8-4.6-7.8-10.6A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.8 2.5c0 6-7.8 10.6-7.8 10.6z"/></svg>`;
+function gallery(p){
+  const g=[];if(mode==='ed')g.push({src:`img/${p.no}_cover.jpg`,chart:false});
+  p.imgs.forEach(i=>g.push({src:mode==='ed'?`img/${p.no}_${i}.jpg`:`img/${p.no}_${i}_o.jpg`,chart:(CHARTS[p.no]||[]).includes(i)}));
+  return g;
+}
+function openModal(i){const g=gallery(P[cur]);idx=(i+g.length)%g.length;$('modalimg').src=g[idx].src;
+  $('mthumbs').innerHTML='';g.forEach((x,k)=>{const t=document.createElement('img');t.src=x.src.replace('.jpg','_t.jpg').replace('_o_t.jpg','_ot.jpg');if(k===idx)t.className='on';t.onclick=()=>openModal(k);$('mthumbs').appendChild(t)});
+  $('modal').classList.add('on');document.body.style.overflow='hidden'}
+function closeModal(){$('modal').classList.remove('on');document.body.style.overflow=''}
+function card(p){
+  const d=document.createElement('div');d.className='card';
+  d.innerHTML=`<div class="im"><img loading="lazy" src="img/${p.no}_cover_t.jpg" alt=""><span class="h">${heart(22)}</span></div><div class="b">${p.brand}</div><div class="n">${p.name}</div><div class="p">${usd(p.price)}</div>`;
+  d.onclick=()=>show(P.indexOf(p),true);return d;
+}
+function show(k,scroll){
+  cur=k;const p=P[k];history.replaceState(null,'','#p='+p.no);
+  const cat=CAT[p.group]||'Clothing';
+  $('crumb').innerHTML=['Women','Clothing',cat,`${p.brand} ${cat}`].map(x=>`<span>${x}</span>`).join('');
+  $('brand').textContent=p.brand;$('pname').textContent=`${p.brand} ${p.name} in ${p.colour}`;
+  $('price').textContent=usd(p.price);$('colour').textContent=p.colour;$('size').selectedIndex=0;
+  const mat=p.details.filter(x=>/%|wash|cotton|viscose|wool|linen|lace|denim|fleece|Tencel/i.test(x));
+  const fit=p.details.filter(x=>/fit|Model|length|Length/i.test(x)&&!mat.includes(x));
+  const des=p.details.filter(x=>!mat.includes(x)&&!fit.includes(x));
+  $('details').innerHTML=(des.length?des:['—']).map(x=>`<li>${x}</li>`).join('');
+  $('material').innerHTML=(mat.length?mat:['—']).map(x=>`<li>${x}</li>`).join('');
+  $('fit').innerHTML=(fit.length?fit:['Fits true to size']).map(x=>`<li>${x}</li>`).join('');
+  $('sid').textContent=p.style_id;
+  const g=gallery(p);$('gal').innerHTML='';
+  g.forEach((x,i)=>{const c=document.createElement('div');c.className='cell';
+    c.innerHTML=`<img src="${x.src}" class="${x.chart?'contain':''}" alt="">`+(i===0?`<span class="back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8"><path d="M15 4l-8 8 8 8"/></svg></span>`:'');
+    c.onclick=()=>openModal(i);$('gal').appendChild(c)});
+  const sim=P.filter(q=>q!==p&&q.group===p.group),oth=P.filter(q=>q!==p&&q.group!==p.group);
+  const rot=(a,n)=>{n=n%Math.max(a.length,1);return a.slice(n).concat(a.slice(0,n))};
+  $('r1').innerHTML='';rot(oth,k).slice(0,10).forEach(q=>$('r1').appendChild(card(q)));
+  $('r2').innerHTML='';sim.concat(rot(oth,k+5)).slice(0,10).forEach(q=>$('r2').appendChild(card(q)));
+  [...$('plist').children].forEach((e,i)=>e.classList.toggle('on',i===k));
+  if(scroll)window.scrollTo({top:0,behavior:'smooth'});
+}
+P.forEach((p,i)=>{const d=document.createElement('div');d.className='pl';d.innerHTML=`<img src="img/${p.no}_cover_t.jpg" alt=""><div>#${+p.no} ${p.name}<small>${p.brand} · ${p.colour}</small></div>`;d.onclick=()=>show(i,true);$('plist').appendChild(d)});
+$('mx').onclick=closeModal;
+$('mpv').onclick=()=>openModal(idx-1);$('mnx').onclick=()=>openModal(idx+1);
+document.addEventListener('keydown',e=>{if(!$('modal').classList.contains('on'))return;if(e.key==='Escape')closeModal();if(e.key==='ArrowLeft')openModal(idx-1);if(e.key==='ArrowRight')openModal(idx+1)});
+$('ph').onclick=()=>{$('panel').classList.toggle('min');$('phi').textContent=$('panel').classList.contains('min')?'+':'–'};
+$('tEd').onclick=()=>{mode='ed';$('tEd').classList.add('on');$('tOr').classList.remove('on');show(cur)};
+$('tOr').onclick=()=>{mode='or';$('tOr').classList.add('on');$('tEd').classList.remove('on');show(cur)};
+$('add').onclick=()=>{$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1600)};
+const h=location.hash.match(/p=(\d+)/);show(h?Math.max(0,P.findIndex(p=>p.no===h[1].padStart(2,'0'))):0);
+</script>
+</body>
+</html>
